@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  --background: #eef2f7;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --surface: #ffffff;
+  --surface-soft: rgba(255, 255, 255, 0.8);
+  --accent: #d97706;
+  --font-sans-ui:
+    "Aptos", "Segoe UI Variable", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-serif-ui:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-mono-ui:
+    "SFMono-Regular", "SF Mono", "Roboto Mono", "Consolas", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans-ui);
+  --font-mono: var(--font-mono-ui);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    min-height: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      radial-gradient(
+        circle at top left,
+        rgba(245, 158, 11, 0.1),
+        transparent 28%
+      ),
+      radial-gradient(
+        circle at top right,
+        rgba(148, 163, 184, 0.16),
+        transparent 24%
+      ),
+      linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+    color: var(--foreground);
+    font-family: var(--font-sans-ui);
+  }
+
+
+  a {
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+::selection {
+  background: rgba(217, 119, 6, 0.18);
+}
+
+.document-prose {
+  color: #0f172a;
+}
+
+.document-prose > :first-child {
+  margin-top: 0;
+}
+
+.pdf-export-stage [data-pdf-page] {
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+
+/* Print stage: hidden on screen */
+.pdf-print-stage {
+  display: none;
+}
+
+@media print {
+  /* Force browsers to print background colors and images */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide everything except the print stage */
+  body {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body > *:not(.pdf-print-stage) {
+    display: none !important;
+  }
+
+  .pdf-print-stage {
+    display: block !important;
+    position: static !important;
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  .pdf-print-page {
+    /* Each page exactly fills one A4 sheet */
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .pdf-print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .pdf-print-stage [data-pdf-page] {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    /* Scale the 794×1123px page to fit 210mm×297mm */
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
